@@ -1,15 +1,14 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "academic-research",
-  "version": "1.0.0",
-  "description": "8-database academic research workspace for ClinearHub",
-  "parent_page": "Claudian Hub",
+  "version": "2.0.0",
+  "description": "4-database academic research workspace for Notion",
+  "parent_page": "Academic Research",
   "databases": [
     {
       "id": "db1",
       "name": "Research Papers",
-      "icon": "📄",
-      "description": "Paper metadata, relevance scores, citation management, and Zotero integration",
+      "icon": "\ud83d\udcc4",
+      "description": "Paper metadata, evidence classification, citation management, and Zotero integration",
       "properties": [
         { "name": "Title", "type": "title" },
         { "name": "Authors", "type": "rich_text" },
@@ -17,14 +16,11 @@
         { "name": "arXiv ID", "type": "rich_text" },
         { "name": "Stage", "type": "select", "options": ["discovered", "screened", "analyzed", "promoted", "rejected"] },
         { "name": "Relevance Score", "type": "number", "format": "number" },
-        { "name": "Source API", "type": "select", "options": ["semantic_scholar", "arxiv", "openalex", "huggingface", "zotero", "pubmed", "scholar_gateway", "consensus", "clinical_trials", "biorxiv", "cowork_search"] },
-        { "name": "Topics", "type": "multi_select", "options": ["ai-alignment", "interpretability", "governance", "human-ai-interaction", "safety", "ethics"] },
+        { "name": "Source API", "type": "select", "options": ["pubmed", "scholar_gateway", "consensus", "clinical_trials", "biorxiv", "huggingface", "semantic_scholar", "arxiv", "openalex", "zotero", "web_clipper", "manual"] },
+        { "name": "Topics", "type": "multi_select", "options": [] },
         { "name": "Abstract", "type": "rich_text" },
         { "name": "Relevance Rationale", "type": "rich_text" },
-        { "name": "Supabase ID", "type": "rich_text" },
-        { "name": "Linear Issue", "type": "url" },
         { "name": "Publication Date", "type": "date" },
-        { "name": "Last Synced", "type": "date" },
         { "name": "Journal", "type": "rich_text" },
         { "name": "Year", "type": "number", "format": "number" },
         { "name": "Item Type", "type": "select", "options": ["journal-article", "preprint", "report", "book-section", "thesis", "conference-paper"] },
@@ -34,130 +30,55 @@
         { "name": "Read Progress", "type": "select", "options": ["not-started", "in-progress", "completed", "needs-revisit"] },
         { "name": "Annotations Count", "type": "number", "format": "number" },
         { "name": "Evidence Level", "type": "select", "options": ["meta-analysis", "RCT", "cohort", "case-study", "expert-opinion", "theoretical"] },
-        { "name": "Zotero Status", "type": "select", "options": ["none", "queue", "synced", "annotated"] },
+        { "name": "Zotero Status", "type": "select", "options": ["none", "synced", "annotated"] },
         { "name": "Zotero Key", "type": "rich_text" },
-        { "name": "Domain Tags", "type": "multi_select", "options": ["psychology", "neuroscience", "clinical", "cognitive", "social", "developmental", "mindfulness", "community-mh"] },
-        { "name": "Alteri Relevant", "type": "checkbox" }
+        { "name": "Domain Tags", "type": "multi_select", "options": ["psychology", "neuroscience", "clinical", "cognitive", "social", "developmental", "mindfulness", "community-mh"] }
       ],
       "relations": [
         { "name": "Related Findings", "target": "db2", "type": "dual" },
-        { "name": "Reading Lists", "target": "db8", "type": "dual" }
+        { "name": "Reading Lists", "target": "db4", "type": "dual" }
       ]
     },
     {
       "id": "db2",
       "name": "Research Findings",
-      "icon": "💡",
-      "description": "Extracted insights from papers with evidence classification",
+      "icon": "\ud83d\udca1",
+      "description": "Extracted insights from papers with evidence classification and thematic grouping",
       "properties": [
         { "name": "Summary", "type": "title" },
         { "name": "Finding Type", "type": "select", "options": ["technique", "empirical", "theoretical", "methodological", "contradictory"] },
         { "name": "Evidence Strength", "type": "select", "options": ["proven", "probable", "possible", "unresolved"] },
         { "name": "Key Claims", "type": "rich_text" },
-        { "name": "Framework Connections", "type": "multi_select", "options": ["HSI", "Constitutional AI", "Hybrid"] },
-        { "name": "Scenario Categories", "type": "multi_select", "options": ["crisis", "identity", "boundaries", "grief", "relationships", "existential"] },
+        { "name": "Framework Connections", "type": "multi_select", "options": [] },
         { "name": "Application Notes", "type": "rich_text" },
-        { "name": "Supabase ID", "type": "rich_text" },
-        { "name": "Last Synced", "type": "date" },
         { "name": "Theme", "type": "select", "options": [] },
         { "name": "Contradiction With", "type": "relation", "target": "db2", "note": "self-relation" }
       ],
       "relations": [
         { "name": "Paper", "target": "db1", "type": "dual" },
-        { "name": "Essay Relevance", "target": "db7", "type": "single" }
+        { "name": "Essay Relevance", "target": "db3", "type": "single" }
       ]
     },
     {
       "id": "db3",
-      "name": "CRM Contacts",
-      "icon": "👤",
-      "description": "Read-only summary from monday.com Contacts board",
-      "read_only": true,
-      "properties": [
-        { "name": "Name", "type": "title" },
-        { "name": "Company", "type": "rich_text" },
-        { "name": "Role", "type": "select", "options": ["user", "stakeholder", "advisor", "researcher", "investor", "partner"] },
-        { "name": "Pipeline Stage", "type": "select", "options": ["Contact Made", "Needs Follow-Up", "Pre-proposal", "Proposal Sent", "Won", "Lost", "Churned"] },
-        { "name": "Email", "type": "email" },
-        { "name": "LinkedIn", "type": "url" },
-        { "name": "Linear Customer ID", "type": "rich_text" },
-        { "name": "Last Contact", "type": "date" },
-        { "name": "Deal Value", "type": "number", "format": "number" },
-        { "name": "Notes", "type": "rich_text" }
-      ],
-      "relations": [
-        { "name": "Interactions", "target": "db4", "type": "dual" }
-      ]
-    },
-    {
-      "id": "db4",
-      "name": "CRM Interactions",
-      "icon": "📞",
-      "description": "Read-only activity log from monday.com",
-      "read_only": true,
-      "properties": [
-        { "name": "Description", "type": "title" },
-        { "name": "Type", "type": "select", "options": ["meeting", "email", "feedback", "support", "demo", "call"] },
-        { "name": "Date", "type": "date" },
-        { "name": "Source", "type": "select", "options": ["granola", "gmail", "linear", "manual", "notion-ai"] },
-        { "name": "Linear Issue", "type": "url" },
-        { "name": "Next Action", "type": "rich_text" },
-        { "name": "Outcome", "type": "rich_text" }
-      ],
-      "relations": [
-        { "name": "Contact", "target": "db3", "type": "dual" }
-      ]
-    },
-    {
-      "id": "db5",
-      "name": "Specs & Plans",
-      "icon": "📋",
-      "description": "Human-readable mirror of Linear Documents",
-      "properties": [
-        { "name": "Title", "type": "title" },
-        { "name": "Status", "type": "select", "options": ["draft", "active", "finalized", "archived"] },
-        { "name": "Linear Document URL", "type": "url" },
-        { "name": "Linear Issue ID", "type": "rich_text" },
-        { "name": "Author", "type": "rich_text" },
-        { "name": "Tags", "type": "multi_select", "options": [] },
-        { "name": "Last Synced", "type": "date" }
-      ]
-    },
-    {
-      "id": "db6",
-      "name": "Stakeholder Dashboard",
-      "icon": "📊",
-      "description": "Persists outputs from stakeholder-update, weekly-brief, roadmap-update",
-      "properties": [
-        { "name": "Period", "type": "title" },
-        { "name": "Type", "type": "select", "options": ["weekly-brief", "sprint-review", "stakeholder-update", "incident-report", "analytics-snapshot"] },
-        { "name": "Audience", "type": "select", "options": ["executive", "team", "customer", "board"] },
-        { "name": "Linear Cycle", "type": "rich_text" },
-        { "name": "Metrics Snapshot", "type": "rich_text" },
-        { "name": "Created", "type": "date" }
-      ]
-    },
-    {
-      "id": "db7",
       "name": "Essay Projects",
-      "icon": "📝",
+      "icon": "\ud83d\udcdd",
       "description": "Academic coursework essays with progress tracking and deadline countdowns",
       "properties": [
         { "name": "Title", "type": "title" },
-        { "name": "Module", "type": "select", "options": ["HES-Case-Studies", "HES-Self-Identity", "HES-Mindfulness-AI", "KCL-Community-MH", "KCL-TiN"] },
-        { "name": "Institution", "type": "select", "options": ["Harvard", "KCL"] },
+        { "name": "Module", "type": "select", "options": [] },
+        { "name": "Institution", "type": "select", "options": [] },
         { "name": "Deadline", "type": "date" },
         { "name": "Word Count", "type": "number", "format": "number" },
         { "name": "Stage", "type": "select", "options": ["scoping", "searching", "screening", "synthesizing", "drafting", "revising", "submitted"] },
         { "name": "Research Summary", "type": "rich_text" },
-        { "name": "Linear Issue", "type": "url" },
         { "name": "Key Themes", "type": "multi_select", "options": [] },
         { "name": "Argument Map", "type": "rich_text" },
         { "name": "Supervisor", "type": "rich_text" },
         { "name": "Assessment Weight", "type": "number", "format": "percent" }
       ],
       "relations": [
-        { "name": "Reading List", "target": "db8", "type": "dual" }
+        { "name": "Reading List", "target": "db4", "type": "dual" }
       ],
       "formulas": [
         { "name": "Papers Found", "type": "rollup", "relation": "Reading List", "property": "Paper Title", "function": "count" },
@@ -167,9 +88,9 @@
       ]
     },
     {
-      "id": "db8",
+      "id": "db4",
       "name": "Reading Lists",
-      "icon": "📚",
+      "icon": "\ud83d\udcda",
       "description": "Junction table linking papers to essays with per-essay annotation context",
       "properties": [
         { "name": "Paper Title", "type": "title" },
@@ -187,34 +108,34 @@
       ],
       "relations": [
         { "name": "Paper", "target": "db1", "type": "dual" },
-        { "name": "Essay Project", "target": "db7", "type": "dual" }
+        { "name": "Essay Project", "target": "db3", "type": "dual" }
       ]
     }
   ],
   "dashboard_pages": [
     {
       "name": "Research Dashboard",
-      "icon": "🔬",
+      "icon": "\ud83d\udd2c",
       "sections": [
-        { "type": "callout", "content": "Research hub — papers, findings, and essay progress at a glance." },
+        { "type": "callout", "content": "Research hub \u2014 papers, findings, and essay progress at a glance." },
         { "type": "heading", "level": 2, "content": "High-Relevance Papers" },
         { "type": "linked_database", "database": "db1", "filter": "Relevance Score >= 0.7" },
         { "type": "heading", "level": 2, "content": "Recent Findings" },
-        { "type": "linked_database", "database": "db2", "sort": "Last Synced desc", "limit": 10 },
+        { "type": "linked_database", "database": "db2", "limit": 10 },
         { "type": "heading", "level": 2, "content": "Active Essays" },
-        { "type": "linked_database", "database": "db7", "filter": "Stage != submitted" },
+        { "type": "linked_database", "database": "db3", "filter": "Stage != submitted" },
         { "type": "heading", "level": 2, "content": "Must-Read Papers" },
-        { "type": "linked_database", "database": "db8", "filter": "Priority = must-read AND Read Status = unread" }
+        { "type": "linked_database", "database": "db4", "filter": "Priority = must-read AND Read Status = unread" }
       ]
     },
     {
       "name": "Essay Project Template",
-      "icon": "📝",
-      "parent_database": "db7",
+      "icon": "\ud83d\udcdd",
+      "parent_database": "db3",
       "sections": [
-        { "type": "callout", "content": "Essay workspace — reading list, evidence table, argument map, and writing checklist." },
+        { "type": "callout", "content": "Essay workspace \u2014 reading list, evidence table, argument map, and writing checklist." },
         { "type": "heading", "level": 2, "content": "Reading List" },
-        { "type": "linked_database", "database": "db8", "filter": "Essay Project = this" },
+        { "type": "linked_database", "database": "db4", "filter": "Essay Project = this" },
         { "type": "heading", "level": 2, "content": "Evidence Table" },
         { "type": "table", "columns": ["Author (Year)", "Design", "Sample", "Key Finding", "Evidence Level", "Relevance"] },
         { "type": "heading", "level": 2, "content": "Argument Map" },
@@ -223,7 +144,7 @@
         { "type": "toggle", "title": "Counter-Arguments", "content": "" },
         { "type": "toggle", "title": "Synthesis", "content": "" },
         { "type": "heading", "level": 2, "content": "Writing Checklist" },
-        { "type": "to_do", "items": ["Outline complete", "Literature review drafted", "Methodology section", "Discussion written", "APA citations checked", "Word count verified", "Supervisor feedback incorporated", "Final proofread"] }
+        { "type": "to_do", "items": ["Outline complete", "Literature review drafted", "Methodology section", "Discussion written", "Citations checked", "Word count verified", "Supervisor feedback incorporated", "Final proofread"] }
       ]
     }
   ],
@@ -234,8 +155,7 @@
       "defaults": {
         "Stage": "discovered",
         "Read Progress": "not-started",
-        "Zotero Status": "none",
-        "Alteri Relevant": false
+        "Zotero Status": "none"
       }
     },
     {
@@ -246,11 +166,10 @@
       }
     },
     {
-      "database": "db7",
+      "database": "db3",
       "name": "New Essay Project",
       "defaults": {
-        "Stage": "scoping",
-        "Institution": "Harvard"
+        "Stage": "scoping"
       }
     }
   ]

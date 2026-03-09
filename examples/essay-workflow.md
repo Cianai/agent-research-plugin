@@ -4,12 +4,12 @@
 
 ## Scenario
 
-You have a 3,000-word essay due for KCL Community Mental Health:
+You have a 3,000-word essay due for a Community Mental Health module:
 **"Evaluate the effectiveness of peer support interventions in community mental health settings."**
 
 ## Step 1: Create Essay Project
 
-Via Notion MCP (or the ClinearHub `/essay-research` command):
+Via Notion MCP (from Claude Desktop or Cowork):
 
 ```
 notion-create-pages({
@@ -17,7 +17,7 @@ notion-create-pages({
   pages: [{
     properties: {
       Title: { title: [{ text: { content: "Evaluate peer support interventions in community MH" } }] },
-      Module: { select: { name: "KCL-Community-MH" } },
+      Module: { select: { name: "Community-MH" } },
       Institution: { select: { name: "KCL" } },
       Deadline: { date: { start: "2026-04-15" } },
       "Word Count": { number: 3000 },
@@ -29,46 +29,40 @@ notion-create-pages({
 })
 ```
 
+Or create manually in Notion using the "New Essay Project" template.
+
 ## Step 2: Search for Papers
 
-Using the `clinical-community` domain profile, search connectors in order:
+### Using Cowork Plugin
 
-### PubMed (primary)
 ```
-search_articles({
-  query: "peer support[MeSH] AND community mental health services[MeSH]",
-  min_date: "2021/01/01",
-  max_date: "2026/03/09",
-  max_results: 15
-})
+/research "peer support in community mental health"
 ```
 
-### Scholar Gateway
-```
-semanticSearch({
-  query: "How does peer support improve recovery outcomes in community mental health?",
-  yearStart: 2021, yearEnd: 2026, topN: 15, filterRetracted: true
-})
-```
+The `clinical-community` domain profile routes searches:
+1. **PubMed** — MeSH terms: peer support AND community mental health services
+2. **Scholar Gateway** — semantic: "How does peer support improve recovery?"
+3. **Clinical Trials** — completed trials on peer support interventions
+4. **Consensus** — evidence synthesis validation
 
-### Clinical Trials
-```
-search_trials({
-  condition: "mental health",
-  intervention: "peer support",
-  status: "COMPLETED",
-  location: "United Kingdom"
-})
-```
+### Using Notion Web Clipper
 
-### Consensus (validation)
-```
-search({ query: "Is peer support effective for mental health recovery?", year_min: 2021 })
-```
+While browsing Google Scholar or PubMed:
+1. Click the Web Clipper extension
+2. Save to Research Papers DB
+3. Add Domain Tags: `clinical`, `community-mh`
+4. Set Evidence Level based on study design
+
+### Using Notero (from Zotero)
+
+If you already have papers in Zotero:
+1. Tag papers in Zotero with relevant tags
+2. Notero auto-syncs them to Research Papers DB
+3. Citation Key and metadata populate automatically
 
 ## Step 3: Ingest Papers to Notion
 
-For each discovered paper:
+For papers discovered via Cowork or Claude Desktop:
 
 ```
 notion-create-pages({
@@ -109,65 +103,56 @@ notion-create-pages({
 })
 ```
 
-## Step 4: Queue Priority Papers for Zotero
+## Step 4: Read and Annotate
 
-For must-read papers, update Zotero Status:
+As you read papers (in Zotero, Readwise, or directly), update Reading List entries with:
+- **Key Quotes** — direct quotes for citation
+- **Methodology Notes** — study design observations
+- **Limitations** — what the paper doesn't cover
+- **Page Numbers** — for precise citation
 
+Update Read Status as you progress: `unread` -> `skimmed` -> `read` -> `annotated`.
+
+## Step 5: Track Progress
+
+Using Cowork:
 ```
-notion-update-page({
-  page_id: paper_page_id,
-  properties: { "Zotero Status": { select: { name: "queue" } } }
-})
-```
-
-Then run `/research-ops sync` to push to Zotero library. The sync adds Citation Key, Journal, Year, and Full Citation back to Notion.
-
-## Step 5: Read and Annotate
-
-As you read papers in Zotero, update Reading List entries with:
-- Key Quotes (direct quotes for citation)
-- Methodology Notes (study design observations)
-- Limitations (what the paper doesn't cover)
-- Page Numbers (for precise citation)
-
-## Step 6: Synthesize
-
-The `/essay-research` command builds:
-- Evidence table across all papers
-- Theme extraction (3-5 emergent themes)
-- Contradiction detection (where papers disagree)
-- Gap analysis (what's missing)
-- Argument outline (claim → evidence → counter-evidence)
-
-## Step 7: Export Research Brief
-
-Export a structured research brief for Claude Desktop:
-
-```markdown
-# Research Brief: Evaluate peer support interventions in community MH
-Module: KCL-Community-MH | Deadline: 2026-04-15 | Word Count: 3000
-
-## Topic Overview
-Peer support interventions in community mental health...
-
-## Key Papers
-| # | Paper | Authors | Year | Role | Key Finding |
-|---|-------|---------|------|------|-------------|
-| 1 | Peer Support for MH Recovery | Johnson et al. | 2024 | core | Meta-analysis shows... |
-
-## Evidence Table
-| Author (Year) | Design | Sample | Key Finding | Evidence Level | Relevance |
-...
+/progress "peer support in community mental health"
 ```
 
-## Step 8: Track Progress
+Or ask Claude Desktop:
+```
+"How am I progressing on my peer support essay?"
+```
 
-The Essay Progress Reporter agent (running weekly) outputs:
-
+Output:
 ```
 | Essay | Module | Stage | Papers (Read/Total) | Deadline | Days Left |
 |-------|--------|-------|---------------------|----------|-----------|
-| Peer support in CMH | KCL-Community-MH | synthesizing | 12/18 | 2026-04-15 | 37 |
+| Peer support in CMH | Community-MH | synthesizing | 12/18 | 2026-04-15 | 37 |
 ```
 
-The Paper Intake Router agent automatically links new papers from the Research Papers DB to this essay when their Domain Tags match `clinical` or `community-mh`.
+## Step 6: Synthesize and Write
+
+In Claude Desktop, with your research brief loaded:
+
+```
+"Help me draft the literature review section using my annotated papers"
+"What are the main themes across my core papers?"
+"Generate an evidence table for my essay"
+```
+
+Claude uses your Key Quotes, Methodology Notes, and Citation Keys to help draft with proper citations.
+
+## Step 7: Submit
+
+When done, update the Essay Project stage to `submitted`:
+
+```
+notion-update-page({
+  page_id: essay_page_id,
+  properties: { Stage: { select: { name: "submitted" } } }
+})
+```
+
+The Paper Intake Router agent (if deployed) continues routing new papers to your other active essays.
