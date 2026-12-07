@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T18:04:00Z",
+  "title": "Design System: AI-Lab Research Presentation System",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-primary": {
+        "role": "primary",
+        "displayName": "DeepMind Cobalt",
+        "canonical": "#1A73E8",
+        "tonalRamp": [
+          "#0D3B7A",
+          "#1557B0",
+          "#1A73E8",
+          "#4285F4",
+          "#669DF6",
+          "#AECBFA",
+          "#D2E3FC",
+          "#E8F0FE"
+        ]
+      },
+      "emerald-secondary": {
+        "role": "secondary",
+        "displayName": "Verification Emerald",
+        "canonical": "#188038",
+        "tonalRamp": [
+          "#0D471F",
+          "#136C2E",
+          "#188038",
+          "#34A853",
+          "#63AE8A",
+          "#A8DAB5",
+          "#CEEAD6",
+          "#E6F4EA"
+        ]
+      },
+      "coral-tertiary": {
+        "role": "tertiary",
+        "displayName": "Evaluation Coral",
+        "canonical": "#C5221F",
+        "tonalRamp": [
+          "#691110",
+          "#A50E0E",
+          "#C5221F",
+          "#E94335",
+          "#F28B82",
+          "#F6AEA9",
+          "#FAD2CF",
+          "#FCE8E6"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Monograph Ink",
+        "canonical": "#121317",
+        "tonalRamp": [
+          "#121317",
+          "#202124",
+          "#3C4043",
+          "#5F6368",
+          "#80868B",
+          "#BDC1C6",
+          "#DADCE0",
+          "#F8F9FA"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Opening title slide headline."
+      },
+      "headline": {
+        "displayName": "Assertion Headline",
+        "purpose": "Single-sentence empirical claim at top of content slides."
+      },
+      "label": {
+        "displayName": "Provenance Mono",
+        "purpose": "arXiv/DOI locators, math tokens, and model IDs."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "slide-hd",
+        "value": "1280px"
+      },
+      {
+        "name": "slide-fhd",
+        "value": "1920px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Chromeless Figure Frame",
+      "kind": "card",
+      "refersTo": "figure-frame",
+      "description": "Mounts a chromeless 2K PaperBanana diagram or vector plot with native editable caption below.",
+      "html": "<figure class=\"ds-fig-frame\"><div class=\"ds-fig-canvas\">[2K Chromeless Figure Core]</div><figcaption class=\"ds-fig-cap\"><strong>Figure 1.</strong> Two-phase SL-CAI and RLAIF pipeline. <span class=\"ds-chip\">arXiv:2212.08073</span></figcaption></figure>",
+      "css": ".ds-fig-frame { background: #FFFFFF; border: 1px solid #DADCE0; border-radius: 10px; padding: 16px 20px; margin: 0; } .ds-fig-canvas { background: #F8F9FA; border-radius: 8px; padding: 24px; text-align: center; color: #3C4043; font-family: 'DM Sans', Arial, sans-serif; } .ds-fig-cap { margin-top: 10px; font-size: 13px; color: #5F6368; font-family: 'DM Sans', Arial, sans-serif; display: flex; justify-content: space-between; align-items: center; } .ds-chip { background: #F8F9FA; border: 1px solid #DADCE0; border-radius: 20px; padding: 2px 10px; font-family: 'DM Mono', monospace; font-size: 11px; color: #3C4043; }"
+    },
+    {
+      "name": "Cobalt Architecture Module",
+      "kind": "card",
+      "refersTo": "module-cobalt",
+      "description": "Paired 10% tint + full 4-sided 1.25px saturated stroke schematic node.",
+      "html": "<div class=\"ds-mod-cobalt\"><div class=\"ds-mod-title\">Helpful Initial Policy</div><div class=\"ds-mod-sub\">Red-team prompt rollouts</div></div>",
+      "css": ".ds-mod-cobalt { background: #E8F0FE; border: 1.25px solid #1A73E8; border-radius: 8px; padding: 12px 16px; font-family: 'DM Sans', Arial, sans-serif; } .ds-mod-title { color: #121317; font-weight: 700; font-size: 15px; } .ds-mod-sub { color: #3C4043; font-size: 13px; margin-top: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Technical Report Monograph",
+    "overview": "Presentations read with the calm authority of an open-access Google DeepMind or Anthropic technical report projected at room scale, separating editable presentation chrome from chromeless scientific figure cores.",
+    "keyCharacteristics": [
+      "Cool-neutral crisp white canvas paired with measured AI-lab figure primitives",
+      "Full 4-sided saturated strokes over 10\u201312% same-hue pastel module fills",
+      "Direct inline curve labels and 15% alpha uncertainty ribbons",
+      "Metric-safe SIL-OFL DM Sans + DM Mono typography validated against Arial fallback"
+    ],
+    "rules": [
+      {
+        "name": "The Paired Tint-and-Stroke Rule",
+        "body": "Every schematic module pairs a 10\u201312% pastel fill with a full 4-sided 1px\u20131.5px border of the exact same hue family.",
+        "section": "colors"
+      },
+      {
+        "name": "The Assertion-Without-Eyebrow Rule",
+        "body": "Never place an uppercase kicker or eyebrow label above a slide headline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Monograph Rule",
+        "body": "Never apply drop shadows, glass blur, or glowing halos to slides or diagram nodes.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do structure every PaperBanana methodology prompt with paper-banana.org/prompts's 4-block grammar + semantic-ID flowchart LR Mermaid block under VENUE=ai-lab-research.",
+      "Do label multi-phase schematics with bold lowercase a, b, c markers and label <=4 plot curves directly at their right endpoints.",
+      "Do verify every plotted value and causal arrow against content_map.json before building slides."
+    ],
+    "donts": [
+      "Don't place kicker/eyebrow labels above slide headlines or one-sided colored accent bars on rounded cards.",
+      "Don't bake slide titles, Figure numbers, or bottom captions inside PaperBanana raster/plot images.",
+      "Don't mix warm yellow-cream backgrounds onto cool-white slides or draw ungrounded causal arrows."
+    ]
+  }
+}

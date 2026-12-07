@@ -1,0 +1,10 @@
+{
+  "name": "agent-research-plugin",
+  "version": "1.0.0",
+  "description": "AI-Lab Research Presentation & Visuals System (Impeccable DESIGN.md, PaperBanana ai-lab-research venue pack, APA 7 citations, and academic-presentations skill).",
+  "author": {
+    "name": "Cian O'Sullivan",
+    "url": "https://github.com/Cianai"
+  },
+  "repository": "https://github.com/Cianai/agent-research-plugin"
+}
